@@ -37,4 +37,13 @@ urlpatterns = [
     path("projects/<int:pk>/edit/", views.project_edit, name="project_edit"),
     path("projects/<int:pk>/upload/", views.project_upload_files, name="project_upload_files"),
     path("projects/", views.project_list, name="project_list"),
+#------бизнес-процессы------#
+path("processes/", views.bp_list, name="bp_list"),
+path("processes/new/", views.bp_create, name="bp_create"),
+path("processes/<int:pk>/", views.bp_detail, name="bp_detail"),
+path("processes/<int:pk>/board/", views.bp_board, name="bp_board"),
+path("processes/<int:pk>/move/", views.bp_move, name="bp_move"),
+# операции канбана (AJAX/Fetch)
+path('processes/item/<int:item_id>/comment/', views.bp_add_comment, name='bp_add_comment'),
+path('processes/item/<int:item_id>/upload/', views.bp_upload_file, name='bp_upload_file'),
 ]

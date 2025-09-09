@@ -68,7 +68,12 @@
                     <i class="bi bi-diagram-3"></i> Проекты
                   </a>
               </li>
-
+              <li class="nav-item me-lg-3">
+                  <a class="nav-link {% if request.path|slice:':11' == '/processes/' or request.path == '/processes' %}active{% endif %}"
+                     href="{% url 'bp_list' %}">
+                     <i class="bi bi-diagram-3"></i> Бизнес-процессы
+                  </a>
+              </li>
               <!-- Split button: Новая задача / Проект -->
               <li class="nav-item">
                 <div class="btn-group dropdown-hover">
@@ -89,6 +94,12 @@
                     <li>
                       <a class="dropdown-item" href="{% url 'project_create' %}">
                         <i class="bi bi-diagram-3 me-2"></i> Проект
+                      </a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                      <a class="dropdown-item" href="{% url 'bp_create' %}">
+                        <i class="bi bi-diagram-3 me-2"></i> Бизнес-процесс
                       </a>
                     </li>
                   </ul>
